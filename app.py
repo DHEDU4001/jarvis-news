@@ -174,6 +174,12 @@ st.markdown("""
 
 # --- Header Area ---
 st.markdown("<h1 class='main-header'>J.A.R.V.I.S. INTELLIGENCE</h1>", unsafe_allow_html=True)
+# --- Manual Refresh Button ---
+col1, col2, col3 = st.columns([1, 2, 1]) # Centers the button
+with col2:
+    if st.button("🔄 FORCE REFRESH INTEL", use_container_width=True):
+        st.cache_data.clear() # Wipes the memory
+        st.rerun() # Instantly reloads the page to fetch new data
 
 # --- Data Fetching ---
 @st.cache_data(ttl=3600)
